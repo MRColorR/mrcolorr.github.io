@@ -119,9 +119,6 @@ def render_page(language, shared, copy):
     def para(text):
         return f"      <p>{escape(text)}</p>"
 
-    def proof_links(group):
-        return " · ".join(link(url, copy["proofs"][key]) for key, url in shared[group].items())
-
     experience = render_experience(shared, copy)
     skills = []
     for skill in copy["skills"]:
@@ -133,14 +130,16 @@ def render_page(language, shared, copy):
     course_intro = para(copy["course_intro"]) + f'\n      <p class="links">{link(shared["linkedin"], "LinkedIn")}</p>'
     github_metric = link(shared["github"] + "?tab=repositories", copy["github_stars"])
     docker_metric = link(shared["docker_hub_profile"], copy["docker_hub_pulls"])
+    project_links = {name: link(url, name) for name, url in shared["contribution_projects"].items()}
+    contribution_intro = escape(copy["contributions_intro"]).format(**project_links)
+    publication_links = " · ".join(link(url, copy["proofs"][key]) for key, url in shared["publications"].items())
     public_work = (
         f'      <article><h3>{escape(copy["publications"]["title"])}</h3>\n'
-        f'{para(copy["publications"]["description"])}\n      <p class="links">{proof_links("publications")}</p></article>\n'
+        f'{para(copy["publications"]["description"])}\n      <p class="links">{publication_links}</p></article>\n'
         f'      <article><h3>{escape(copy["contributions_title"])}</h3>\n'
-        f'{para(copy["contributions_intro"])}\n'
+        f'      <p>{contribution_intro}</p>\n'
         f'      <p>{escape(copy["personal_projects_intro"])} {github_metric} '
-        f'{escape(copy["container_images_intro"])} {docker_metric}.</p>\n'
-        f'      <p class="links">{proof_links("contributions")}</p></article>'
+        f'{escape(copy["container_images_intro"])} {docker_metric}.</p></article>'
     )
     contacts = " · ".join((
         link("mailto:" + shared["email"], copy["email"]),
@@ -149,12 +148,12 @@ def render_page(language, shared, copy):
     ))
     bodies = {
         "experience": experience,
+        "public-work": public_work,
         "skills": '      <ul class="skills">\n' + "\n".join(skills) + "\n      </ul>",
         "education": degree_cards + "\n" + para(copy["languages"]),
         "registration": para(copy["registration"]) + f'\n      <p class="links">{register_link}</p>',
         "credentials": credential_cards,
         "courses": course_intro + "\n" + course_cards,
-        "public-work": public_work,
         "recognition": para(copy["recognition"]),
         "sharing": para(copy["sharing"]),
         "contact": para(copy["contact"]) + f'\n      <p class="links">{contacts}</p>',

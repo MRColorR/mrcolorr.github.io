@@ -23,8 +23,8 @@
   },
   "nav": {
     "experience": "Esperienza",
+    "public-work": "Pubblicazioni e progetti",
     "skills": "Competenze",
-    "public-work": "Lavori pubblici",
     "contact": "Contatti"
   },
   "sections": {
@@ -47,16 +47,9 @@
   "course_intro": "L’elenco completo dei corsi è disponibile su LinkedIn.",
   "proofs": {
     "arxiv": "Rapporto tecnico su arXiv",
-    "ieee": "Articolo IEEE",
-    "coder": "Coder #16032",
-    "kubeai": "KubeAI #362",
-    "cheshirecat": "CheshireCat Core #857",
-    "local-cat-13": "CheshireCat Local Cat #13",
-    "local-cat-17": "CheshireCat Local Cat #17",
-    "local-cat-18": "CheshireCat Local Cat #18",
-    "github": "Profilo GitHub"
+    "ieee": "Articolo IEEE"
   },
-  "contributions_intro": "Sei pull request integrate in Coder, KubeAI e CheshireCat, su chart Helm, configurazione dei servizi Kubernetes e strumenti per container.",
+  "contributions_intro": "Ho contribuito a {Coder}, {KubeAI} e {CheshireCat} con sei pull request integrate, lavorando su chart Helm, configurazione dei servizi Kubernetes e strumenti per container.",
   "personal_projects_intro": "Mantengo anche progetti open source personali. I miei repository pubblici hanno raccolto",
   "github_stars": "oltre 750 stelle su GitHub",
   "container_images_intro": "e le immagini container che ho pubblicato hanno superato i",

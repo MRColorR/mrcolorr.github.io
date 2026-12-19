@@ -103,13 +103,9 @@
     "arxiv": "https://arxiv.org/abs/2504.07803",
     "ieee": "https://doi.org/10.1109/OJCOMS.2024.3367461"
   },
-  "contributions": {
-    "coder": "https://github.com/coder/coder/pull/16032",
-    "kubeai": "https://github.com/kubeai-project/kubeai/pull/362",
-    "cheshirecat": "https://github.com/cheshire-cat-ai/core/pull/857",
-    "local-cat-13": "https://github.com/cheshire-cat-ai/local-cat/pull/13",
-    "local-cat-17": "https://github.com/cheshire-cat-ai/local-cat/pull/17",
-    "local-cat-18": "https://github.com/cheshire-cat-ai/local-cat/pull/18",
-    "github": "https://github.com/MRColorR"
+  "contribution_projects": {
+    "Coder": "https://github.com/coder/coder",
+    "KubeAI": "https://github.com/kubeai-project/kubeai",
+    "CheshireCat": "https://github.com/cheshire-cat-ai/core"
   }
 }
