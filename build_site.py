@@ -87,6 +87,7 @@ def render_page(language, shared, copy):
     path, _, social_language = LOCALES[language]
     canonical = shared["origin"] + path
     title = copy["title"]
+    display_name = f'{shared["honorificPrefix"]} {shared["name"]}'
     alternates = "\n".join(
         f'  <link rel="alternate" hreflang="{lang}" href="{escape(shared["origin"] + params[0])}">'
         for lang, params in LOCALES.items()
@@ -96,6 +97,7 @@ def render_page(language, shared, copy):
         "@type": "Person",
         "@id": shared["origin"] + "/#mattia-rengo",
         "name": shared["name"],
+        "honorificPrefix": shared["honorificPrefix"],
         "jobTitle": shared["role"],
         "url": shared["origin"] + "/",
         "image": shared["origin"] + "/images/Mattia.jpg",
@@ -185,7 +187,7 @@ def render_page(language, shared, copy):
 <body>
   <a class="skip" href="#main">{escape(copy["skip"])}</a>
   <header class="wrap navigation">
-    {link(path, shared["name"], ' class="brand"')}
+    {link(path, display_name, ' class="brand" lang="it"')}
     <nav class="main-nav" aria-label="{escape(copy["navigation"])}">{navigation}</nav>
     <div class="preferences">
       <nav class="languages" aria-label="{escape(copy["language"])}">{languages}</nav>
@@ -205,7 +207,7 @@ def render_page(language, shared, copy):
     </section>
 {sections}
   </main>
-  <footer class="wrap"><p>{escape(shared["name"])}</p></footer>
+  <footer class="wrap"><p lang="it">{escape(display_name)}</p></footer>
 </body>
 </html>
 '''
