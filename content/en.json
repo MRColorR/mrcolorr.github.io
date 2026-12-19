@@ -1,0 +1,152 @@
+{
+  "title": "Mattia Rengo | DevSecOps Engineer, Kubernetes & MLOps",
+  "description": "Mattia Rengo, DevSecOps Engineer working with Kubernetes, GitOps and AI infrastructure. Explore professional experience, open source work and Europass CVs.",
+  "skip": "Skip to content",
+  "navigation": "Main navigation",
+  "language": "Language",
+  "theme": "Theme",
+  "themes": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "location": "San Gemini (TR), Italy",
+  "remote": "Fully remote since April 2023",
+  "specialties": [
+    "Cloud & Kubernetes",
+    "AI infrastructure & MLOps"
+  ],
+  "intro": "I design GitOps delivery pipelines and operate Kubernetes infrastructure for AI applications in Eustema’s R&D team, part of Lutech. I work on platforms for legaltech and the public sector and contribute to healthcare AI research.",
+  "cv": {
+    "en": "English CV (PDF)",
+    "it": "CV in italiano (PDF)"
+  },
+  "nav": {
+    "experience": "Experience",
+    "skills": "Skills",
+    "public-work": "Public work",
+    "contact": "Contact"
+  },
+  "sections": {
+    "experience": "Work experience",
+    "skills": "Technical skills",
+    "education": "Education",
+    "registration": "Professional registration",
+    "credentials": "Qualifications",
+    "courses": "Selected completed courses",
+    "public-work": "Publications and open source",
+    "recognition": "Innovation recognition",
+    "sharing": "Knowledge sharing and professional events",
+    "contact": "Contact"
+  },
+  "present": "Present",
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "register": "Search the official register (no. {number})",
+  "languages": "Native Italian, English C1 and French A1.",
+  "course_label": "View the certificate for {course}",
+  "course_intro": "See LinkedIn for the full list of completed courses.",
+  "proofs": {
+    "arxiv": "arXiv technical report",
+    "ieee": "IEEE paper",
+    "coder": "Coder #16032",
+    "kubeai": "KubeAI #362",
+    "cheshirecat": "CheshireCat Core #857",
+    "local-cat-13": "CheshireCat Local Cat #13",
+    "local-cat-17": "CheshireCat Local Cat #17",
+    "local-cat-18": "CheshireCat Local Cat #18",
+    "github": "GitHub profile"
+  },
+  "contributions_intro": "Six pull requests merged across Coder, KubeAI and CheshireCat, covering Helm charts, Kubernetes service configuration and container tooling. I maintain personal cross-platform Docker projects, including money4band.",
+  "support": "Support my open source work on Ko-fi",
+  "recognition": "Special recognition for the most innovative project in Eustema’s 2023 internal challenge. I conceived and coordinated a cybersecurity research prototype presented to the company jury.",
+  "contact": "I work fully remotely and am interested in applied research, DevSecOps and AI infrastructure.",
+  "email": "Email",
+  "fallback": "Visit Mattia Rengo’s updated profile",
+  "experience": {
+    "devsecops": {
+      "title": "DevSecOps Engineer",
+      "mode": "Fully remote",
+      "scope": "R&D of AI platforms for legaltech, the public sector and healthcare. Responsible for the CI/CD infrastructure and deployment design deliverables for an AI agent research platform.",
+      "bullets": [
+        "Designed shared templates and GitLab CI pipelines with Argo CD GitOps promotion, progressively automating software delivery while retaining manual approval for production.",
+        "Integrated SBOMs, vulnerability scanning and Cosign signature and attestation verification before promoting the same image across environments.",
+        "Operated AI infrastructure on Kubernetes: LLM serving with KubeAI and vLLM, GPU allocation and persistent storage, MLflow migrations and observability services.",
+        "Developed FastAPI microservices and shared libraries for document management, configuration, audit and authorization. Standardized logging, tracing, probes and graceful service shutdown.",
+        "Developed and deployed a Kubernetes operator using CRDs and Kopf to manage AI agents in development environments, with functional testing and a deployment demonstration.",
+        "Authored architecture studies and deliverables covering CI/CD, deployment, resilience and sizing. Trained teams through guides and workshops, enabling independent pipeline execution.",
+        "Contributed to healthcare AI research by planning reproducible infrastructure and DevSecOps/MLOps workflows."
+      ]
+    },
+    "devops": {
+      "title": "DevOps Developer",
+      "mode": "Fully remote",
+      "scope": "Infrastructure and automation for the R&D platform, AI document services and support for cloud releases in public-sector projects.",
+      "bullets": [
+        "Built Coder remote development environments on Kubernetes with Terraform templates, Docker and GPU workspaces, and developer onboarding.",
+        "Developed document services and delivery pipelines for a legaltech AI platform. Improved ingestion through load testing and parallelization, and automated GitLab repository backups and exports.",
+        "Designed and developed a framework to evaluate deployed RAG applications, contributing to applied research and its technical report as first author.",
+        "Managed Kubernetes services, storage, monitoring and releases on premises and in the cloud, including GKE and AWS EKS test environments for public-sector projects."
+      ]
+    },
+    "software": {
+      "title": "Software Developer",
+      "mode": "Fully remote",
+      "scope": "Moving an AI document platform from research to production on Google Cloud, alongside contributions to rehabilitation medicine research.",
+      "bullets": [
+        "Containerized services and prepared Kubernetes manifests for an AI platform serving a public-sector organization, contributing to its production deployment on Google Kubernetes Engine (GKE).",
+        "Ran Bandit SAST analysis and load tests. Resolved ingress and probe issues and maintained release images and platform backups.",
+        "Researched and documented HL7 FHIR interoperability and data exchange for rehabilitation medicine research projects."
+      ]
+    },
+    "internship": {
+      "title": "Company internship and experimental cloud bursting thesis",
+      "mode": "Company research",
+      "scope": "Experimental company thesis on automatically expanding Kubernetes across on-premises infrastructure and private clouds in a hybrid multi-cloud environment.",
+      "bullets": [
+        "Built two OpenStack cloud environments from scratch and connected them to an on-premises cluster to experiment with Kubernetes K3s spanning a hybrid multi-cloud architecture.",
+        "Developed a cloud bursting proof of concept and evaluated automatic resource expansion using containerized services and load tests."
+      ]
+    }
+  },
+  "skills": [
+    "Kubernetes and cloud: on-premises Kubernetes, GKE, deployments on AWS, Docker, Helm, Kustomize, Linux, NFS, MetalLB and NGINX Ingress, CRDs and Kopf operators.",
+    "CI/CD and GitOps: GitLab CI, Argo CD, environment promotion, rollback, multi-architecture builds, shared templates and Terraform for Coder workspaces.",
+    "DevSecOps: SBOMs with Syft, vulnerability scanning with Grype, signatures and attestations with Cosign, Bandit SAST, Keycloak, JWT and RBAC.",
+    "MLOps and LLMOps: MLflow, KubeAI, vLLM, Ollama, NVIDIA GPU management, MinIO, Langfuse and RAG evaluation with DeepEval.",
+    "Backend and data: Python, FastAPI, Pydantic, Bash, MongoDB, PostgreSQL, Elasticsearch, Neo4j, NATS and Temporal.",
+    "Observability and collaboration: OpenTelemetry, JSON logging, health checks, load testing, technical documentation, onboarding and knowledge transfer."
+  ],
+  "degrees": {
+    "msc": {
+      "title": "MSc in Computer and Robotics Engineering",
+      "detail": "Data Science curriculum. Grade: 110/110 cum laude. Experimental thesis: building two OpenStack clouds and integrating them with an on-premises cluster for Kubernetes cloud bursting in a hybrid multi-cloud environment.",
+      "organization": "University of Perugia"
+    },
+    "bsc": {
+      "title": "BSc in Computer and Electronic Engineering",
+      "detail": "Grade: 99/110. Thesis on designing and analyzing a data center network, with infrastructure simulation using Huawei eNSP.",
+      "organization": "University of Perugia"
+    }
+  },
+  "registration": "Registered Information Engineer in Italy, Order of Engineers of the Province of Perugia, Section A, no. 4540, since 1 July 2024. State Examination passed at the University of Perugia, second session 2023.",
+  "credentials": {
+    "azure": "Fundamentals certification.",
+    "huawei": "Certification earned in routing and switching.",
+    "cambridge": "Cambridge English qualification earned in 2013."
+  },
+  "courses": {
+    "agents": "2025",
+    "elements": "March 2024",
+    "kubernetes": "November 2023",
+    "red-hat": "November 2023",
+    "jenkins": "November 2023",
+    "generative-ai": "September 2023",
+    "ethics": "September 2023"
+  },
+  "publications": {
+    "title": "Publications",
+    "description": "First author of A System for Comprehensive Assessment of RAG Frameworks, arXiv technical report, 2025. Coauthor of Attribute-Based Management of Secure Kubernetes Cloud Bursting, IEEE Open Journal of the Communications Society, 2024."
+  },
+  "contributions_title": "Open source contributions",
+  "sharing": "Presented professional roles and enterprise technologies at the University of L'Aquila Career Day (2024) and the University of Perugia Career Day (2025). Attended Red Hat Summit: Connect in Rome (2024 and 2025) and the DLT Workshop in Perugia (2025)."
+}

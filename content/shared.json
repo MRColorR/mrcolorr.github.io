@@ -1,0 +1,114 @@
+{
+  "name": "Mattia Rengo",
+  "role": "DevSecOps Engineer",
+  "origin": "https://mrcolorr.github.io",
+  "employer": "Eustema S.p.A.",
+  "linkedin": "https://www.linkedin.com/in/mattia-rengo/",
+  "github": "https://github.com/MRColorR",
+  "email": "mattiar11@gmail.com",
+  "registration": {
+    "number": "4540",
+    "url": "https://perugia.ordingegneri.it/ordine/albo/"
+  },
+  "support": "https://ko-fi.com/mrcolorrain",
+  "downloads": {
+    "en": "/cv/mattia-rengo-europass-en.pdf",
+    "it": "/cv/mattia-rengo-europass-it.pdf"
+  },
+  "experience": {
+    "devsecops": {
+      "start": "2025-07"
+    },
+    "devops": {
+      "start": "2024-04",
+      "end": "2025-07"
+    },
+    "software": {
+      "start": "2023-04",
+      "end": "2024-04"
+    },
+    "internship": {
+      "start": "2022-10",
+      "end": "2023-04"
+    }
+  },
+  "degrees": {
+    "msc": {
+      "start": "2020-09",
+      "end": "2023-04-28",
+      "organization_url": "https://ing.unipg.it/"
+    },
+    "bsc": {
+      "start": "2014-09",
+      "end": "2020",
+      "organization_url": "https://ing.unipg.it/"
+    }
+  },
+  "credentials": {
+    "azure": {
+      "title": "Microsoft Certified Azure Fundamentals AZ-900",
+      "organization": "Microsoft",
+      "year": "2023"
+    },
+    "huawei": {
+      "title": "HCIA-Routing & Switching",
+      "organization": "Huawei",
+      "year": "2020"
+    },
+    "cambridge": {
+      "title": "First Certificate in English (FCE)",
+      "organization": "Cambridge English",
+      "year": "2013"
+    }
+  },
+  "courses": {
+    "agents": {
+      "title": "AI Agents Fundamentals",
+      "organization": "Hugging Face",
+      "credential_url": "https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/mrcolorrain/2025-03-01.png"
+    },
+    "elements": {
+      "title": "Elements of AI",
+      "organization": "University of Helsinki and Reaktor",
+      "credential_url": "https://certificates.mooc.fi/validate/5o8bby0hjid"
+    },
+    "kubernetes": {
+      "title": "Managing Cloud-native Applications with Kubernetes",
+      "organization": "Coursera",
+      "credential_url": "https://www.coursera.org/account/accomplishments/certificate/ZRNNQ76A4W9X"
+    },
+    "red-hat": {
+      "title": "Foundations of Red Hat Cloud-native Development",
+      "organization": "Coursera",
+      "credential_url": "https://www.coursera.org/account/accomplishments/certificate/D8RH7QGLA2X4"
+    },
+    "jenkins": {
+      "title": "Jenkins: Automating your delivery pipeline",
+      "organization": "Coursera",
+      "credential_url": "https://www.coursera.org/account/accomplishments/certificate/W3LB4VAJMQBP"
+    },
+    "generative-ai": {
+      "title": "Career Essentials in Generative AI",
+      "organization": "Microsoft and LinkedIn",
+      "credential_url": "https://www.linkedin.com/learning/certificates/f47bc99bd8410a3c387a12680f8cd16b0f8ce0f3bce579264e031a3438f7e713/"
+    },
+    "ethics": {
+      "title": "Ethics in the Age of Generative AI",
+      "organization": "LinkedIn Learning",
+      "credential_url": "https://www.linkedin.com/learning/certificates/ea212d2deb85c1c29f2f23f8f52cb743a5f7334bf670a082801b31747948101f/"
+    }
+  },
+  "publications": {
+    "arxiv": "https://arxiv.org/abs/2504.07803",
+    "ieee": "https://doi.org/10.1109/OJCOMS.2024.3367461"
+  },
+  "contributions": {
+    "coder": "https://github.com/coder/coder/pull/16032",
+    "kubeai": "https://github.com/kubeai-project/kubeai/pull/362",
+    "cheshirecat": "https://github.com/cheshire-cat-ai/core/pull/857",
+    "local-cat-13": "https://github.com/cheshire-cat-ai/local-cat/pull/13",
+    "local-cat-17": "https://github.com/cheshire-cat-ai/local-cat/pull/17",
+    "local-cat-18": "https://github.com/cheshire-cat-ai/local-cat/pull/18",
+    "github": "https://github.com/MRColorR"
+  }
+}
