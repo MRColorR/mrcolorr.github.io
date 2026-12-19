@@ -131,11 +131,21 @@ def render_page(language, shared, copy):
     registration = shared["registration"]
     register_link = link(registration["url"], copy["register"].format(number=registration["number"]))
     course_intro = para(copy["course_intro"]) + f'\n      <p class="links">{link(shared["linkedin"], "LinkedIn")}</p>'
+    projects = []
+    for name, project in shared["personalProjects"].items():
+        description = escape(copy["project_descriptions"][name])
+        registry = ""
+        if "registry" in project:
+            registry = f' {link(project["registry"], copy["project_registry_labels"][name])}.'
+        projects.append(f'        <li>{link(project["repository"], name)}. {description}{registry}</li>')
+    project_list = "\n".join(projects)
     public_work = (
         f'      <article><h3>{escape(copy["publications"]["title"])}</h3>\n'
         f'{para(copy["publications"]["description"])}\n      <p class="links">{proof_links("publications")}</p></article>\n'
         f'      <article><h3>{escape(copy["contributions_title"])}</h3>\n'
-        f'{para(copy["contributions_intro"])}\n      <p class="links">{proof_links("contributions")}</p>\n'
+        f'{para(copy["contributions_intro"])}\n      <p class="links">{proof_links("contributions")}</p></article>\n'
+        f'      <article><h3>{escape(copy["personal_projects"])}</h3>\n'
+        f'      <ul>\n{project_list}\n      </ul>\n'
         f'      <p class="links">{link(shared["support"], copy["support"])}</p></article>'
     )
     contacts = " · ".join((

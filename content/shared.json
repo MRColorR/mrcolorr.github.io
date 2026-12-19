@@ -12,6 +12,15 @@
     "url": "https://perugia.ordingegneri.it/ordine/albo/"
   },
   "support": "https://ko-fi.com/mrcolorrain",
+  "personalProjects": {
+    "vnc-browser": {
+      "repository": "https://github.com/MRColorR/vnc-browser",
+      "registry": "https://hub.docker.com/r/mrcolorrain/vnc-browser"
+    },
+    "money4band": {
+      "repository": "https://github.com/MRColorR/money4band"
+    }
+  },
   "downloads": {
     "en": "/cv/mattia-rengo-europass-en.pdf",
     "it": "/cv/mattia-rengo-europass-it.pdf"

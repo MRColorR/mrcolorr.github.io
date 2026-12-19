@@ -56,7 +56,15 @@
     "local-cat-18": "CheshireCat Local Cat #18",
     "github": "GitHub profile"
   },
-  "contributions_intro": "Six pull requests merged across Coder, KubeAI and CheshireCat, covering Helm charts, Kubernetes service configuration and container tooling. I maintain personal cross-platform Docker projects, including money4band.",
+  "contributions_intro": "Six pull requests merged across Coder, KubeAI and CheshireCat, covering Helm charts, Kubernetes service configuration and container tooling.",
+  "personal_projects": "Personal projects",
+  "project_descriptions": {
+    "vnc-browser": "Browser desktop packaged in a Docker image, with VNC and noVNC access and Chromium and Firefox variants for AMD64 and ARM64.",
+    "money4band": "Cross-platform Docker Compose stack with guided setup and automatic updates."
+  },
+  "project_registry_labels": {
+    "vnc-browser": "100,000+ Docker Hub pulls as of 19 December 2026"
+  },
   "support": "Support my open source work on Ko-fi",
   "recognition": "Special recognition for the most innovative project in Eustema’s 2023 internal challenge. I conceived and coordinated a cybersecurity research prototype presented to the company jury.",
   "contact": "I work fully remotely and am interested in applied research, DevSecOps and AI infrastructure.",
