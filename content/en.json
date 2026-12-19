@@ -57,7 +57,9 @@
     "github": "GitHub profile"
   },
   "contributions_intro": "Six pull requests merged across Coder, KubeAI and CheshireCat, covering Helm charts, Kubernetes service configuration and container tooling.",
-  "personal_projects_intro": "I also maintain personal open source projects and have published container images with",
+  "personal_projects_intro": "I also maintain personal open source projects. My public repositories have received",
+  "github_stars": "over 750 stars on GitHub",
+  "container_images_intro": "and the container images I’ve published have recorded",
   "docker_hub_pulls": "over 3 million combined pulls on Docker Hub",
   "recognition": "Special recognition for the most innovative project in Eustema’s 2023 internal challenge. I conceived and coordinated a cybersecurity research prototype presented to the company jury.",
   "contact": "I work fully remotely and am interested in applied research, DevSecOps and AI infrastructure.",

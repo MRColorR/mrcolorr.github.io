@@ -57,8 +57,10 @@
     "github": "Profilo GitHub"
   },
   "contributions_intro": "Sei pull request integrate in Coder, KubeAI e CheshireCat, su chart Helm, configurazione dei servizi Kubernetes e strumenti per container.",
-  "personal_projects_intro": "Mantengo anche progetti open source personali e ho pubblicato immagini container che insieme hanno superato i",
-  "docker_hub_pulls": "3 milioni di pull su Docker Hub",
+  "personal_projects_intro": "Mantengo anche progetti open source personali. I miei repository pubblici hanno raccolto",
+  "github_stars": "oltre 750 stelle su GitHub",
+  "container_images_intro": "e le immagini container che ho pubblicato hanno superato i",
+  "docker_hub_pulls": "3 milioni di pull complessivi su Docker Hub",
   "recognition": "Menzione speciale per il progetto più innovativo nella challenge interna Eustema del 2023. Ho ideato e coordinato un prototipo di ricerca sulla sicurezza informatica presentato alla giuria aziendale.",
   "contact": "Lavoro interamente da remoto e mi interessano la ricerca applicata, il DevSecOps e le infrastrutture AI.",
   "email": "Email",

@@ -131,13 +131,15 @@ def render_page(language, shared, copy):
     registration = shared["registration"]
     register_link = link(registration["url"], copy["register"].format(number=registration["number"]))
     course_intro = para(copy["course_intro"]) + f'\n      <p class="links">{link(shared["linkedin"], "LinkedIn")}</p>'
+    github_metric = link(shared["github"] + "?tab=repositories", copy["github_stars"])
     docker_metric = link(shared["docker_hub_profile"], copy["docker_hub_pulls"])
     public_work = (
         f'      <article><h3>{escape(copy["publications"]["title"])}</h3>\n'
         f'{para(copy["publications"]["description"])}\n      <p class="links">{proof_links("publications")}</p></article>\n'
         f'      <article><h3>{escape(copy["contributions_title"])}</h3>\n'
         f'{para(copy["contributions_intro"])}\n'
-        f'      <p>{escape(copy["personal_projects_intro"])} {docker_metric}.</p>\n'
+        f'      <p>{escape(copy["personal_projects_intro"])} {github_metric} '
+        f'{escape(copy["container_images_intro"])} {docker_metric}.</p>\n'
         f'      <p class="links">{proof_links("contributions")}</p></article>'
     )
     contacts = " · ".join((
