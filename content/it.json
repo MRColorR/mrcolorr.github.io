@@ -57,15 +57,8 @@
     "github": "Profilo GitHub"
   },
   "contributions_intro": "Sei pull request integrate in Coder, KubeAI e CheshireCat, su chart Helm, configurazione dei servizi Kubernetes e strumenti per container.",
-  "personal_projects": "Progetti personali",
-  "project_descriptions": {
-    "vnc-browser": "Ambiente desktop con browser in un’immagine Docker, accessibile con VNC o noVNC e disponibile con Chromium e Firefox per AMD64 e ARM64.",
-    "money4band": "Stack Docker Compose multipiattaforma con configurazione guidata e aggiornamenti automatici."
-  },
-  "project_registry_labels": {
-    "vnc-browser": "Oltre 100.000 pull su Docker Hub al 19 dicembre 2026"
-  },
-  "support": "Sostieni i miei progetti open source su Ko-fi",
+  "personal_projects_intro": "Mantengo anche progetti open source personali e ho pubblicato immagini container che insieme hanno superato i",
+  "docker_hub_pulls": "3 milioni di pull su Docker Hub",
   "recognition": "Menzione speciale per il progetto più innovativo nella challenge interna Eustema del 2023. Ho ideato e coordinato un prototipo di ricerca sulla sicurezza informatica presentato alla giuria aziendale.",
   "contact": "Lavoro interamente da remoto e mi interessano la ricerca applicata, il DevSecOps e le infrastrutture AI.",
   "email": "Email",
