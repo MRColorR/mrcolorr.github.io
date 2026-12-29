@@ -10,7 +10,7 @@ LOCALES = {
     "en": ("/", "English", "en_US"),
     "it": ("/it/", "Italiano", "it_IT"),
 }
-ASSETS = ("profile.css", "theme.js", "favicon.ico", "Mattia-Rengo.html", "images/Mattia.jpg")
+ASSETS = ("profile.css", "theme.js", "language.js", "favicon.ico", "Mattia-Rengo.html", "images/Mattia.jpg")
 
 
 def read_content(name):
@@ -168,6 +168,8 @@ def render_page(language, shared, copy):
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfcfe">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111923">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(copy["description"])}">
@@ -183,6 +185,7 @@ def render_page(language, shared, copy):
   <meta property="og:image" content="{escape(image_url)}">
   <meta property="og:image:alt" content="{escape(shared["name"])}">
   <link rel="icon" href="/favicon.ico" sizes="any">
+  <script src="/language.js"></script>
   <script src="/theme.js"></script>
   <link rel="stylesheet" href="/profile.css">
   <script type="application/ld+json">{person}</script>
