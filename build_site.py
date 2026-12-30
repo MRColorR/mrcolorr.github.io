@@ -9,6 +9,11 @@ OUTPUT = ROOT / "dist"
 LOCALES = {
     "en": ("/", "English", "en_US"),
     "it": ("/it/", "Italiano", "it_IT"),
+    "es": ("/es/", "Español", "es_ES"),
+    "pt-BR": ("/pt-br/", "Português (Brasil)", "pt_BR"),
+    "fr": ("/fr/", "Français", "fr_FR"),
+    "de": ("/de/", "Deutsch", "de_DE"),
+    "zh-Hans": ("/zh-hans/", "简体中文", "zh_CN"),
 }
 ASSETS = ("profile.css", "theme.js", "language.js", "favicon.ico", "Mattia-Rengo.html", "images/Mattia.jpg")
 
@@ -36,37 +41,42 @@ def section(identifier, title, body):
     return f'    <section id="{identifier}" aria-labelledby="{identifier}-heading">\n      <h2 id="{identifier}-heading">{escape(title)}</h2>\n{body}\n    </section>'
 
 
-def period(record, copy):
+def period(record, copy, language="en"):
     def format_date(value):
         parts = value.split("-")
         if len(parts) == 1:
             return f'<time datetime="{escape(value)}">{escape(value)}</time>'
         year, month = parts[:2]
-        label = f"{copy['months'][int(month) - 1]} {year}"
-        if len(parts) == 3:
-            label = f"{int(parts[2])} {label}"
+        if language == "zh-Hans":
+            label = f"{year}年{int(month)}月"
+            if len(parts) == 3:
+                label = f"{label}{int(parts[2])}日"
+        else:
+            label = f"{copy['months'][int(month) - 1]} {year}"
+            if len(parts) == 3:
+                label = f"{int(parts[2])} {label}"
         return f'<time datetime="{escape(value)}">{escape(label)}</time>'
 
     end = format_date(record['end']) if record.get('end') else escape(copy['present'])
     return f"{format_date(record['start'])} – {end}"
 
 
-def render_experience(shared, copy):
+def render_experience(shared, copy, language="en"):
     articles = []
     for identifier, facts in shared["experience"].items():
         item = copy["experience"][identifier]
-        meta = f'{escape(shared["employer"])} · {period(facts, copy)} · {escape(item["mode"])}'
+        meta = f'{escape(shared["employer"])} · {period(facts, copy, language)} · {escape(item["mode"])}'
         bullets = "".join(f"\n          <li>{escape(text)}</li>" for text in item["bullets"])
         body = f'<p>{escape(item["scope"])}</p>\n        <ul>{bullets}\n        </ul>'
         articles.append(article(item["title"], meta, body))
     return "\n".join(articles)
 
 
-def render_cards(shared, copy):
+def render_cards(shared, copy, language="en"):
     degrees = []
     for identifier, facts in shared["degrees"].items():
         item = copy["degrees"][identifier]
-        meta = f'{link(facts["organization_url"], item["organization"])} · {period(facts, copy)}'
+        meta = f'{link(facts["organization_url"], item["organization"])} · {period(facts, copy, language)}'
         degrees.append(article(item["title"], meta, f'<p>{escape(item["detail"])}</p>'))
 
     credentials = []
@@ -104,14 +114,21 @@ def render_page(language, shared, copy):
         "description": copy["description"],
         "sameAs": [shared["linkedin"], shared["github"]],
     }, ensure_ascii=False).replace("<", r"\u003c")
+    social_alternates = "\n".join(
+        f'  <meta property="og:locale:alternate" content="{params[2]}">'
+        for lang, params in LOCALES.items() if lang != language
+    )
     languages = "".join(
         link(params[0], params[1], f' lang="{lang}" hreflang="{lang}"' + (' aria-current="page"' if lang == language else ""))
         for lang, params in LOCALES.items()
     )
     theme_options = "".join(f'<option value="{value}">{escape(label)}</option>' for value, label in copy["themes"].items())
     navigation = "".join(link("#" + key, label) for key, label in copy["nav"].items())
-    primary_cv = link(shared["downloads"][language], copy["cv"][language], ' class="primary"')
-    other_language = "it" if language == "en" else "en"
+    # Europass CVs exist in English and Italian only: other locales lead with
+    # the English CV and offer the Italian one as the alternative.
+    primary_language = language if language in shared["downloads"] else "en"
+    primary_cv = link(shared["downloads"][primary_language], copy["cv"][primary_language], ' class="primary"')
+    other_language = "it" if primary_language == "en" else "en"
     other_cv = link(shared["downloads"][other_language], copy["cv"][other_language], f' lang="{other_language}"')
     cv_links = f'{primary_cv}{other_cv}{link(shared["linkedin"], "LinkedIn")}'
     specialties = "<br>".join(map(escape, copy["specialties"]))
@@ -119,12 +136,12 @@ def render_page(language, shared, copy):
     def para(text):
         return f"      <p>{escape(text)}</p>"
 
-    experience = render_experience(shared, copy)
+    experience = render_experience(shared, copy, language)
     skills = []
     for skill in copy["skills"]:
         label, examples = skill.split(": ", 1)
         skills.append(f"        <li><strong>{escape(label)}</strong> {escape(examples)}</li>")
-    degree_cards, credential_cards, course_cards = render_cards(shared, copy)
+    degree_cards, credential_cards, course_cards = render_cards(shared, copy, language)
     registration = shared["registration"]
     register_link = link(registration["url"], copy["register"].format(number=registration["number"]))
     course_intro = para(copy["course_intro"]) + f'\n      <p class="links">{link(shared["linkedin"], "LinkedIn")}</p>'
@@ -181,7 +198,7 @@ def render_page(language, shared, copy):
   <meta property="og:description" content="{escape(copy["description"])}">
   <meta property="og:url" content="{escape(canonical)}">
   <meta property="og:locale" content="{social_language}">
-  <meta property="og:locale:alternate" content="{LOCALES[other_language][2]}">
+{social_alternates}
   <meta property="og:image" content="{escape(image_url)}">
   <meta property="og:image:alt" content="{escape(shared["name"])}">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -223,7 +240,8 @@ def build():
     shared = read_content("shared")
     locales = {language: read_content(language) for language in LOCALES}
     expected = (*ASSETS, *(path.lstrip("/") for path in shared["downloads"].values()),
-                "index.html", "it/index.html", "robots.txt", "sitemap.xml")
+                *(params[0].lstrip("/") + "index.html" for params in LOCALES.values()),
+                "robots.txt", "sitemap.xml")
     OUTPUT.mkdir(exist_ok=True)
     unexpected = {
         item.relative_to(OUTPUT).as_posix()
@@ -242,10 +260,19 @@ def build():
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)
 
-    urls = "\n".join(f"  <url><loc>{escape(shared['origin'] + route[0])}</loc></url>" for route in LOCALES.values())
+    def sitemap_url(route):
+        links = "".join(
+            f'<xhtml:link rel="alternate" hreflang="{lang}" href="{escape(shared["origin"] + params[0])}"/>'
+            for lang, params in LOCALES.items()
+        )
+        links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(shared["origin"] + "/")}"/>'
+        return f"  <url><loc>{escape(shared['origin'] + route[0])}</loc>{links}</url>"
+
+    urls = "\n".join(sitemap_url(route) for route in LOCALES.values())
     (OUTPUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n',
         encoding="utf-8", newline="\n",
     )
     (OUTPUT / "robots.txt").write_text(
