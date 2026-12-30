@@ -249,11 +249,21 @@ def build():
         # Generated artifact (see scripts/make_og_image.py); CI creates it
         # before building. Locally, generate it when Pillow is available.
         import importlib.util
-        spec = importlib.util.spec_from_file_location(
-            "make_og_image", ROOT / "scripts/make_og_image.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.main()
+        try:
+            spec = importlib.util.spec_from_file_location(
+                "make_og_image", ROOT / "scripts/make_og_image.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            module.main()
+        except ImportError:
+            # No Pillow (e.g. CI): write the embedded copy instead.
+            import base64
+            spec = importlib.util.spec_from_file_location(
+                "og_image_data", ROOT / "scripts/og_image_data.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            (ROOT / "images/og-image.png").write_bytes(
+                base64.b64decode(module.OG_IMAGE_PNG_BASE64))
     shared = read_content("shared")
     locales = {language: read_content(language) for language in LOCALES}
     expected = (*ASSETS, *(path.lstrip("/") for path in shared["downloads"].values()),
