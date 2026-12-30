@@ -30,6 +30,12 @@ def link(url, label, attributes=""):
     return f'<a href="{escape(url)}"{attributes}>{escape(label)}</a>'
 
 
+def brand(path, name):
+    return (f'<a href="{escape(path)}" class="brand">'
+            f'<span class="brand-full">{escape(name)}</span>'
+            '<span class="brand-compact" aria-hidden="true">MR</span></a>')
+
+
 def article(title, meta, body):
     return (
         f'      <article>\n        <h3>{escape(title)}</h3>\n'
@@ -93,7 +99,7 @@ def render_cards(shared, copy, language="en"):
     return ["      <div class=\"cards\">\n" + "\n".join(cards) + "\n      </div>" for cards in (degrees, credentials, courses)]
 
 
-def render_page(language, shared, copy):
+def render_page(language, shared, copy, privacy):
     path, _, social_language = LOCALES[language]
     canonical = shared["origin"] + path
     title = copy["title"]
@@ -129,7 +135,7 @@ def render_page(language, shared, copy):
         for lang, params in LOCALES.items()
     )
     theme_options = "".join(f'<option value="{value}">{escape(label)}</option>' for value, label in copy["themes"].items())
-    navigation = "".join(link("#" + key, label) for key, label in copy["nav"].items())
+    navigation = "".join(link("#" + key, copy["nav"][key]) for key in ("experience", "public-work", "skills", "contact"))
     # Europass CVs exist in English and Italian only: other locales lead with
     # the English CV and offer the Italian one as the alternative.
     primary_language = language if language in shared["downloads"] else "en"
@@ -224,12 +230,13 @@ def render_page(language, shared, copy):
 <body>
   <a class="skip" href="#main">{escape(copy["skip"])}</a>
   <header class="wrap navigation">
-    {link(path, display_name, ' class="brand" lang="it"')}
+    {brand(path, display_name)}
     <nav class="main-nav" aria-label="{escape(copy["navigation"])}">{navigation}</nav>
+    <details class="mobile-nav"><summary><span class="menu-label">{escape(copy["menu"])}</span><span class="menu-icon" aria-hidden="true">&#9776;</span><span class="close-icon" aria-hidden="true">&#215;</span></summary><nav aria-label="{escape(copy["navigation"])}">{navigation}</nav></details>
     <div class="preferences">
-      <label class="language" hidden>{escape(copy["language"])} <select id="language">{language_options}</select></label>
+      <label class="language" hidden><span class="pref-label">{escape(copy["language"])}</span> <select id="language">{language_options}</select></label>
       <noscript><details class="language-menu"><summary>{escape(copy["language"])}</summary><nav aria-label="{escape(copy["language"])}">{language_links}</nav></details></noscript>
-      <label class="theme" hidden>{escape(copy["theme"])} <select id="theme">{theme_options}</select></label>
+      <label class="theme" hidden><span class="pref-label">{escape(copy["theme"])}</span> <select id="theme">{theme_options}</select></label>
     </div>
   </header>
   <main id="main" class="wrap" tabindex="-1">
@@ -245,36 +252,111 @@ def render_page(language, shared, copy):
     </section>
 {sections}
   </main>
-  <footer class="wrap"><p lang="it">{escape(display_name)}</p></footer>
+  <footer class="wrap"><p lang="it">{escape(display_name)}</p>{link(path + "privacy/", privacy["title"])}</footer>
 </body>
 </html>
 '''
 
 
+def render_privacy(language, shared, copy, notice):
+    path, _, social_language = LOCALES[language]
+    route = path + "privacy/"
+    origin = shared["origin"]
+    canonical = origin + route
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{lang}" href="{escape(origin + params[0] + "privacy/")}">'
+        for lang, params in LOCALES.items()
+    )
+    language_options = "".join(
+        f'<option value="{escape(params[0] + "privacy/")}" lang="{lang}" data-lang="{lang}"'
+        + (" selected" if lang == language else "") + f'>{escape(params[1])}</option>'
+        for lang, params in LOCALES.items()
+    )
+    language_links = "".join(
+        link(params[0] + "privacy/", params[1], f' lang="{lang}" hreflang="{lang}"'
+             + (' aria-current="page"' if lang == language else ""))
+        for lang, params in LOCALES.items()
+    )
+    theme_options = "".join(
+        f'<option value="{value}">{escape(label)}</option>' for value, label in copy["themes"].items()
+    )
+    sections = []
+    for key in ("controller", "hosting", "preferences", "contact", "rights"):
+        body = f'<p>{escape(notice[key])}</p>'
+        if key == "controller":
+            body += f'<p>{link("mailto:" + shared["email"], shared["email"])}</p>'
+        elif key == "hosting":
+            body += ('<ul><li>' + link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", notice["github_policy"])
+                     + '</li><li>' + link("https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection", notice["github_pages"]) + '</li></ul>')
+        elif key == "rights":
+            body += f'<p>{link("https://www.garanteprivacy.it/", notice["authority"])}</p>'
+        sections.append(section(key, notice[key + "_heading"], body))
+    title = notice["title"] + " | " + shared["name"]
+    return f"""<!doctype html>
+<html lang="{language}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfcfe">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111923">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{escape(title)}</title>
+  <meta name="description" content="{escape(notice["description"])}">
+  <link rel="canonical" href="{escape(canonical)}">
+  {alternates}
+  <link rel="alternate" hreflang="x-default" href="{escape(origin + "/privacy/")}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{escape(title)}">
+  <meta property="og:description" content="{escape(notice["description"])}">
+  <meta property="og:url" content="{escape(canonical)}">
+  <meta property="og:locale" content="{social_language}">
+  <meta property="og:image" content="{escape(origin + "/images/og-image.png")}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{escape(shared["name"])}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(notice["description"])}">
+  <meta name="twitter:image" content="{escape(origin + "/images/og-image.png")}">
+  <meta name="twitter:image:alt" content="{escape(shared["name"])}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script src="/language.js"></script>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/profile.css">
+</head>
+<body>
+  <a class="skip" href="#main">{escape(copy["skip"])}</a>
+  <header class="wrap navigation privacy-navigation">
+    {brand(path, shared["name"])}
+    <div class="preferences">
+      <label class="language" hidden><span class="pref-label">{escape(copy["language"])}</span> <select id="language">{language_options}</select></label>
+      <noscript><details class="language-menu"><summary>{escape(copy["language"])}</summary><nav aria-label="{escape(copy["language"])}">{language_links}</nav></details></noscript>
+      <label class="theme" hidden><span class="pref-label">{escape(copy["theme"])}</span> <select id="theme">{theme_options}</select></label>
+    </div>
+  </header>
+  <main id="main" class="wrap privacy" tabindex="-1">
+    <h1>{escape(notice["title"])}</h1>
+    {"".join(sections)}
+    <p>{link(path, notice["back"])}</p>
+  </main>
+  <footer class="wrap"><p>{escape(shared["name"])}</p></footer>
+</body>
+</html>
+"""
+
+
 def build():
-    if not (ROOT / "images/og-image.png").exists():
-        # Generated artifact (see scripts/make_og_image.py); CI creates it
-        # before building. Locally, generate it when Pillow is available.
-        import importlib.util
-        try:
-            spec = importlib.util.spec_from_file_location(
-                "make_og_image", ROOT / "scripts/make_og_image.py")
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            module.main()
-        except ImportError:
-            # No Pillow (e.g. CI): write the embedded copy instead.
-            import base64
-            spec = importlib.util.spec_from_file_location(
-                "og_image_data", ROOT / "scripts/og_image_data.py")
-            module = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(module)
-            (ROOT / "images/og-image.png").write_bytes(
-                base64.b64decode(module.OG_IMAGE_PNG_BASE64))
     shared = read_content("shared")
     locales = {language: read_content(language) for language in LOCALES}
+    privacy = read_content("privacy")
+    if set(privacy) != set(LOCALES) or any(set(notice) != set(privacy["en"]) for notice in privacy.values()):
+        raise ValueError("Incomplete privacy notice translations")
     expected = (*ASSETS, *(path.lstrip("/") for path in shared["downloads"].values()),
                 *(params[0].lstrip("/") + "index.html" for params in LOCALES.values()),
+                *(params[0].lstrip("/") + "privacy/index.html" for params in LOCALES.values()),
                 "robots.txt", "sitemap.xml")
     OUTPUT.mkdir(exist_ok=True)
     unexpected = {
@@ -287,22 +369,29 @@ def build():
     for language, copy in locales.items():
         dest = OUTPUT / LOCALES[language][0].lstrip("/")
         dest.mkdir(exist_ok=True)
-        (dest / "index.html").write_text(render_page(language, shared, copy), encoding="utf-8", newline="\n")
+        (dest / "index.html").write_text(render_page(language, shared, copy, privacy[language]), encoding="utf-8", newline="\n")
+        privacy_dest = dest / "privacy"
+        privacy_dest.mkdir(exist_ok=True)
+        (privacy_dest / "index.html").write_text(render_privacy(language, shared, copy, privacy[language]), encoding="utf-8", newline="\n")
 
     for name in (*ASSETS, *(path.lstrip("/") for path in shared["downloads"].values())):
         dest = OUTPUT / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)
 
-    def sitemap_url(route):
+    from scripts.png_info import png_dimensions
+    if png_dimensions(OUTPUT / "images/og-image.png") != (1200, 630):
+        raise ValueError("Social preview must be 1200 × 630 PNG")
+
+    def sitemap_url(route, suffix=""):
         links = "".join(
-            f'<xhtml:link rel="alternate" hreflang="{lang}" href="{escape(shared["origin"] + params[0])}"/>'
+            f'<xhtml:link rel="alternate" hreflang="{lang}" href="{escape(shared["origin"] + params[0] + suffix)}"/>'
             for lang, params in LOCALES.items()
         )
-        links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(shared["origin"] + "/")}"/>'
-        return f"  <url><loc>{escape(shared['origin'] + route[0])}</loc>{links}</url>"
+        links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(shared["origin"] + "/" + suffix)}"/>'
+        return f"  <url><loc>{escape(shared['origin'] + route[0] + suffix)}</loc>{links}</url>"
 
-    urls = "\n".join(sitemap_url(route) for route in LOCALES.values())
+    urls = "\n".join(sitemap_url(route, suffix) for suffix in ("", "privacy/") for route in LOCALES.values())
     (OUTPUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

@@ -1,0 +1,15 @@
+{
+  "name": "mrcolorr-frontend-quality",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "baseline": "playwright test --update-snapshots",
+    "og:image": "node generate-og.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}
