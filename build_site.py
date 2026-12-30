@@ -15,7 +15,7 @@ LOCALES = {
     "de": ("/de/", "Deutsch", "de_DE"),
     "zh-Hans": ("/zh-hans/", "简体中文", "zh_CN"),
 }
-ASSETS = ("profile.css", "theme.js", "language.js", "favicon.ico", "Mattia-Rengo.html", "images/Mattia.jpg")
+ASSETS = ("profile.css", "theme.js", "language.js", "favicon.ico", "Mattia-Rengo.html", "images/Mattia.jpg", "images/og-image.png")
 
 
 def read_content(name):
@@ -176,7 +176,7 @@ def render_page(language, shared, copy):
         "contact": para(copy["contact"]) + f'\n      <p class="links">{contacts}</p>',
     }
     sections = "\n".join(section(key, copy["sections"][key], body) for key, body in bodies.items())
-    image_url = shared["origin"] + "/images/Mattia.jpg"
+    image_url = shared["origin"] + "/images/og-image.png"
 
     return f'''<!doctype html>
 <html lang="{language}">
@@ -200,7 +200,15 @@ def render_page(language, shared, copy):
   <meta property="og:locale" content="{social_language}">
 {social_alternates}
   <meta property="og:image" content="{escape(image_url)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{escape(shared["name"])}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{escape(title)}">
+  <meta name="twitter:description" content="{escape(copy["description"])}">
+  <meta name="twitter:image" content="{escape(image_url)}">
+  <meta name="twitter:image:alt" content="{escape(shared["name"])}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script src="/language.js"></script>
   <script src="/theme.js"></script>
@@ -237,6 +245,15 @@ def render_page(language, shared, copy):
 
 
 def build():
+    if not (ROOT / "images/og-image.png").exists():
+        # Generated artifact (see scripts/make_og_image.py); CI creates it
+        # before building. Locally, generate it when Pillow is available.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "make_og_image", ROOT / "scripts/make_og_image.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.main()
     shared = read_content("shared")
     locales = {language: read_content(language) for language in LOCALES}
     expected = (*ASSETS, *(path.lstrip("/") for path in shared["downloads"].values()),
