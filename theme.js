@@ -1,10 +1,22 @@
 (() => {
-  const storageKey = "portfolio-theme";
+  const storageKey = "portfolio.theme";
+  const legacyKey = "portfolio-theme";
   const root = document.documentElement;
   let preference = "system";
 
   try {
-    const saved = localStorage.getItem(storageKey);
+    let saved = localStorage.getItem(storageKey);
+    if (saved !== "light" && saved !== "dark") {
+      saved = localStorage.getItem(legacyKey);
+      if (saved === "light" || saved === "dark") {
+        localStorage.setItem(storageKey, saved);
+      } else if (localStorage.getItem(storageKey) !== null) {
+        localStorage.removeItem(storageKey);
+      }
+    }
+    if (localStorage.getItem(legacyKey) !== null) {
+      localStorage.removeItem(legacyKey);
+    }
     if (saved === "light" || saved === "dark") preference = saved;
   } catch {
     // The control still works when storage is disabled.
@@ -23,6 +35,7 @@
       else root.dataset.theme = preference;
 
       try {
+        localStorage.removeItem(legacyKey);
         if (preference === "system") localStorage.removeItem(storageKey);
         else localStorage.setItem(storageKey, preference);
       } catch {

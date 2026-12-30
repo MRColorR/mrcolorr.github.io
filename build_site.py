@@ -238,7 +238,7 @@ def render_page(language, shared, copy):
     </section>
 {sections}
   </main>
-  <footer class="wrap"><p lang="it">{escape(display_name)}</p></footer>
+  <footer class="wrap"><p lang="it">{escape(display_name)}</p><p>{escape(copy["privacy"])}</p></footer>
 </body>
 </html>
 '''

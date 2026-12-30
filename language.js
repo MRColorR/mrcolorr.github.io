@@ -3,7 +3,8 @@
 // On the neutral root only, fall back to the device languages; English otherwise.
 // Explicit locale URLs (/it/, /es/, ...) are never redirected.
 (function () {
-  var KEY = "portfolio-language";
+  var KEY = "portfolio.language";
+  var LEGACY_KEY = "portfolio-language";
   var PATHS = {
     "en": "/",
     "it": "/it/",
@@ -14,10 +15,24 @@
     "zh-Hans": "/zh-hans/"
   };
   function stored() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    try {
+      var value = localStorage.getItem(KEY);
+      if (!Object.prototype.hasOwnProperty.call(PATHS, value)) {
+        var legacy = localStorage.getItem(LEGACY_KEY);
+        if (Object.prototype.hasOwnProperty.call(PATHS, legacy)) {
+          localStorage.setItem(KEY, legacy);
+          value = legacy;
+        } else if (value !== null) {
+          localStorage.removeItem(KEY);
+          value = null;
+        }
+      }
+      if (localStorage.getItem(LEGACY_KEY) !== null) localStorage.removeItem(LEGACY_KEY);
+      return value;
+    } catch (e) { return null; }
   }
   function store(lang) {
-    try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
+    try { localStorage.setItem(KEY, lang); localStorage.removeItem(LEGACY_KEY); } catch (e) { /* private mode */ }
   }
   // Map a device language tag to a supported locale, or null.
   // Portuguese variants use pt-BR (the only Portuguese locale);
