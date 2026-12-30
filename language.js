@@ -48,7 +48,16 @@
     return Object.prototype.hasOwnProperty.call(PATHS, base) ? base : null;
   }
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".languages a[hreflang]").forEach(function (a) {
+    var select = document.getElementById("language");
+    if (select) {
+      select.closest("label").hidden = false;
+      select.addEventListener("change", function () {
+        var option = select.options[select.selectedIndex];
+        store(option.getAttribute("data-lang"));
+        location.assign(select.value);
+      });
+    }
+    document.querySelectorAll(".language-menu a[hreflang]").forEach(function (a) {
       a.addEventListener("click", function () { store(a.getAttribute("hreflang")); });
     });
   });
