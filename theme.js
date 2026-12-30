@@ -5,7 +5,18 @@
   let preference = "system";
 
   try {
-    const saved = localStorage.getItem(storageKey) ?? localStorage.getItem(legacyKey);
+    let saved = localStorage.getItem(storageKey);
+    if (saved !== "light" && saved !== "dark") {
+      saved = localStorage.getItem(legacyKey);
+      if (saved === "light" || saved === "dark") {
+        localStorage.setItem(storageKey, saved);
+      } else if (localStorage.getItem(storageKey) !== null) {
+        localStorage.removeItem(storageKey);
+      }
+    }
+    if (localStorage.getItem(legacyKey) !== null) {
+      localStorage.removeItem(legacyKey);
+    }
     if (saved === "light" || saved === "dark") preference = saved;
   } catch {
     // The control still works when storage is disabled.

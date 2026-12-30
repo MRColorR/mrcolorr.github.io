@@ -15,7 +15,21 @@
     "zh-Hans": "/zh-hans/"
   };
   function stored() {
-    try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    try {
+      var value = localStorage.getItem(KEY);
+      if (!Object.prototype.hasOwnProperty.call(PATHS, value)) {
+        var legacy = localStorage.getItem(LEGACY_KEY);
+        if (Object.prototype.hasOwnProperty.call(PATHS, legacy)) {
+          localStorage.setItem(KEY, legacy);
+          value = legacy;
+        } else if (value !== null) {
+          localStorage.removeItem(KEY);
+          value = null;
+        }
+      }
+      if (localStorage.getItem(LEGACY_KEY) !== null) localStorage.removeItem(LEGACY_KEY);
+      return value;
+    } catch (e) { return null; }
   }
   function store(lang) {
     try { localStorage.setItem(KEY, lang); localStorage.removeItem(LEGACY_KEY); } catch (e) { /* private mode */ }
