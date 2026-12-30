@@ -1,7 +1,6 @@
-"""Generate images/og-image.png (1200x630) from images/Mattia.jpg.
+"""Generate a social preview image (1200x630) from images/Mattia.jpg.
 
-The PNG is a build artifact: the push tooling for this repo only carries
-UTF-8 files, so CI regenerates it (Pillow) before running build_site.py.
+The PNG is generated into dist by build_site.py on every build.
 Run manually with: python3 scripts/make_og_image.py
 """
 from pathlib import Path
@@ -13,11 +12,13 @@ BOLD_CANDIDATES = (
     "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "C:/Windows/Fonts/arialbd.ttf",
 )
 REGULAR_CANDIDATES = (
     "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "C:/Windows/Fonts/arial.ttf",
 )
 
 
@@ -28,7 +29,7 @@ def font(candidates, size):
     return ImageFont.load_default(size=size)
 
 
-def main():
+def main(output=ROOT / "images/og-image.png"):
     width, height = 1200, 630
     img = Image.new("RGB", (width, height), (17, 25, 35))  # dark theme #111923
     draw = ImageDraw.Draw(img)
@@ -52,7 +53,8 @@ def main():
               fill=(180, 195, 212))
     draw.text((70, 520), "mrcolorr.github.io", font=font(REGULAR_CANDIDATES, 28),
               fill=(130, 150, 170))
-    img.save(ROOT / "images/og-image.png", optimize=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    img.save(output, optimize=True)
 
 
 if __name__ == "__main__":
