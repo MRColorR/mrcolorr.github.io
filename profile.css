@@ -28,7 +28,7 @@ body {
 .wrap { width: min(100% - 48px, 1060px); margin-inline: auto; }
 a { color: #164982; color: var(--link); text-underline-offset: .22em; }
 a:hover { color: var(--hover); }
-:where(a, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+:where(a, select, summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .skip {
   display: inline-flex; align-items: center; min-height: 44px;
   position: absolute;
@@ -55,7 +55,7 @@ a:hover { color: var(--hover); }
   text-decoration: none;
   padding-block: 8px;
 }
-.main-nav, .preferences, .languages, .actions {
+.main-nav, .preferences, .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -64,27 +64,9 @@ a:hover { color: var(--hover); }
 .main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; text-decoration: none; }
 .main-nav a:hover { text-decoration: underline; }
 .preferences { gap: 8px 16px; }
-.languages { gap: 2px; }
-.languages a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  min-width: 44px;
-  justify-content: center;
-  padding: 7px 8px;
-  border-radius: 6px;
-  text-decoration: none;
-}
-.languages a[aria-current="page"] {
-  color: var(--text);
-  background: var(--surface);
-  text-decoration: underline;
-  font-weight: 600;
-}
-.main-nav, .preferences { font-size: .9rem; }
-.theme { display: flex; align-items: center; gap: 6px; }
-.theme[hidden] { display: none; }
-.theme select {
+.language, .theme { display: flex; align-items: center; gap: 6px; }
+.language[hidden], .theme[hidden] { display: none; }
+.language select, .theme select {
   max-width: 100%;
   min-height: 44px;
   font: inherit;
@@ -94,6 +76,10 @@ a:hover { color: var(--hover); }
   border-radius: 6px;
   padding: 3px 6px;
 }
+.language-menu summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+.language-menu nav { display: flex; flex-direction: column; }
+.language-menu a { display: inline-flex; align-items: center; min-height: 44px; }
+.main-nav, .preferences { font-size: .9rem; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 240px;

@@ -118,7 +118,13 @@ def render_page(language, shared, copy):
         f'  <meta property="og:locale:alternate" content="{params[2]}">'
         for lang, params in LOCALES.items() if lang != language
     )
-    languages = "".join(
+    language_options = "".join(
+        f'<option value="{escape(params[0])}" lang="{lang}" data-lang="{lang}"'
+        + (" selected" if lang == language else "")
+        + f'>{escape(params[1])}</option>'
+        for lang, params in LOCALES.items()
+    )
+    language_links = "".join(
         link(params[0], params[1], f' lang="{lang}" hreflang="{lang}"' + (' aria-current="page"' if lang == language else ""))
         for lang, params in LOCALES.items()
     )
@@ -221,7 +227,8 @@ def render_page(language, shared, copy):
     {link(path, display_name, ' class="brand" lang="it"')}
     <nav class="main-nav" aria-label="{escape(copy["navigation"])}">{navigation}</nav>
     <div class="preferences">
-      <nav class="languages" aria-label="{escape(copy["language"])}">{languages}</nav>
+      <label class="language" hidden>{escape(copy["language"])} <select id="language">{language_options}</select></label>
+      <noscript><details class="language-menu"><summary>{escape(copy["language"])}</summary><nav aria-label="{escape(copy["language"])}">{language_links}</nav></details></noscript>
       <label class="theme" hidden>{escape(copy["theme"])} <select id="theme">{theme_options}</select></label>
     </div>
   </header>
@@ -238,7 +245,7 @@ def render_page(language, shared, copy):
     </section>
 {sections}
   </main>
-  <footer class="wrap"><p lang="it">{escape(display_name)}</p><p>{escape(copy["privacy"])}</p></footer>
+  <footer class="wrap"><p lang="it">{escape(display_name)}</p></footer>
 </body>
 </html>
 '''
