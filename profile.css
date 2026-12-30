@@ -30,6 +30,7 @@ a { color: #164982; color: var(--link); text-underline-offset: .22em; }
 a:hover { color: var(--hover); }
 :where(a, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .skip {
+  display: inline-flex; align-items: center; min-height: 44px;
   position: absolute;
   inset: 10px auto auto 20px;
   transform: translateY(calc(-100% - 20px));
@@ -48,6 +49,7 @@ a:hover { color: var(--hover); }
   padding-block: 18px;
 }
 .brand {
+  display: inline-flex; align-items: center; min-height: 44px;
   color: var(--text);
   font-weight: 700;
   text-decoration: none;
@@ -59,11 +61,16 @@ a:hover { color: var(--hover); }
   align-items: center;
 }
 .main-nav { gap: 0 16px; }
-.main-nav a { padding-block: 8px; text-decoration: none; }
+.main-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; text-decoration: none; }
 .main-nav a:hover { text-decoration: underline; }
 .preferences { gap: 8px 16px; }
 .languages { gap: 2px; }
 .languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
   padding: 7px 8px;
   border-radius: 6px;
   text-decoration: none;
@@ -79,7 +86,7 @@ a:hover { color: var(--hover); }
 .theme[hidden] { display: none; }
 .theme select {
   max-width: 100%;
-  min-height: 36px;
+  min-height: 44px;
   font: inherit;
   color: var(--text);
   background: var(--page);
