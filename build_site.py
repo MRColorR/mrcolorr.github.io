@@ -15,7 +15,7 @@ LOCALES = {
     "de": ("/de/", "Deutsch", "de_DE"),
     "zh-Hans": ("/zh-hans/", "简体中文", "zh_CN"),
 }
-ASSETS = ("profile.css", "theme.js", "language.js", "favicon.ico", "Mattia-Rengo.html", "images/Mattia.jpg")
+ASSETS = ("profile.css", "theme.js", "language.js", "favicon.ico", "Mattia-Rengo.html", "images/Mattia.jpg", "images/og-image.png")
 
 
 def read_content(name):
@@ -28,6 +28,12 @@ def escape(value):
 
 def link(url, label, attributes=""):
     return f'<a href="{escape(url)}"{attributes}>{escape(label)}</a>'
+
+
+def brand(path, name):
+    return (f'<a href="{escape(path)}" class="brand">'
+            f'<span class="brand-full">{escape(name)}</span>'
+            '<span class="brand-compact" aria-hidden="true">MR</span></a>')
 
 
 def article(title, meta, body):
@@ -224,13 +230,13 @@ def render_page(language, shared, copy, privacy):
 <body>
   <a class="skip" href="#main">{escape(copy["skip"])}</a>
   <header class="wrap navigation">
-    {link(path, display_name, ' class="brand" lang="it"')}
+    {brand(path, display_name)}
     <nav class="main-nav" aria-label="{escape(copy["navigation"])}">{navigation}</nav>
-    <details class="mobile-nav"><summary>{escape(copy["menu"])}</summary><nav aria-label="{escape(copy["navigation"])}">{navigation}</nav></details>
+    <details class="mobile-nav"><summary><span class="menu-label">{escape(copy["menu"])}</span><span class="menu-icon" aria-hidden="true">&#9776;</span><span class="close-icon" aria-hidden="true">&#215;</span></summary><nav aria-label="{escape(copy["navigation"])}">{navigation}</nav></details>
     <div class="preferences">
-      <label class="language" hidden>{escape(copy["language"])} <select id="language">{language_options}</select></label>
+      <label class="language" hidden><span class="pref-label">{escape(copy["language"])}</span> <select id="language">{language_options}</select></label>
       <noscript><details class="language-menu"><summary>{escape(copy["language"])}</summary><nav aria-label="{escape(copy["language"])}">{language_links}</nav></details></noscript>
-      <label class="theme" hidden>{escape(copy["theme"])} <select id="theme">{theme_options}</select></label>
+      <label class="theme" hidden><span class="pref-label">{escape(copy["theme"])}</span> <select id="theme">{theme_options}</select></label>
     </div>
   </header>
   <main id="main" class="wrap" tabindex="-1">
@@ -323,12 +329,12 @@ def render_privacy(language, shared, copy, notice):
 </head>
 <body>
   <a class="skip" href="#main">{escape(copy["skip"])}</a>
-  <header class="wrap navigation">
-    {link(path, shared["name"], ' class="brand"')}
+  <header class="wrap navigation privacy-navigation">
+    {brand(path, shared["name"])}
     <div class="preferences">
-      <label class="language" hidden>{escape(copy["language"])} <select id="language">{language_options}</select></label>
+      <label class="language" hidden><span class="pref-label">{escape(copy["language"])}</span> <select id="language">{language_options}</select></label>
       <noscript><details class="language-menu"><summary>{escape(copy["language"])}</summary><nav aria-label="{escape(copy["language"])}">{language_links}</nav></details></noscript>
-      <label class="theme" hidden>{escape(copy["theme"])} <select id="theme">{theme_options}</select></label>
+      <label class="theme" hidden><span class="pref-label">{escape(copy["theme"])}</span> <select id="theme">{theme_options}</select></label>
     </div>
   </header>
   <main id="main" class="wrap privacy" tabindex="-1">
@@ -351,7 +357,7 @@ def build():
     expected = (*ASSETS, *(path.lstrip("/") for path in shared["downloads"].values()),
                 *(params[0].lstrip("/") + "index.html" for params in LOCALES.values()),
                 *(params[0].lstrip("/") + "privacy/index.html" for params in LOCALES.values()),
-                "images/og-image.png", "robots.txt", "sitemap.xml")
+                "robots.txt", "sitemap.xml")
     OUTPUT.mkdir(exist_ok=True)
     unexpected = {
         item.relative_to(OUTPUT).as_posix()
@@ -373,8 +379,9 @@ def build():
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)
 
-    from scripts.make_og_image import main as generate_og_image
-    generate_og_image(OUTPUT / "images/og-image.png")
+    from scripts.png_info import png_dimensions
+    if png_dimensions(OUTPUT / "images/og-image.png") != (1200, 630):
+        raise ValueError("Social preview must be 1200 × 630 PNG")
 
     def sitemap_url(route, suffix=""):
         links = "".join(

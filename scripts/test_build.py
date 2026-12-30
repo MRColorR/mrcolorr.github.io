@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from PIL import Image
+from png_info import png_dimensions
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "dist"
@@ -61,9 +61,8 @@ def run():
                 if href.startswith("/") and not href.startswith("//"):
                     target = OUTPUT / href.split("#", 1)[0].lstrip("/")
                     assert (target / "index.html").is_file() if target.is_dir() else target.is_file(), href
-    with Image.open(OUTPUT / "images/og-image.png") as img:
-        assert img.size == (1200, 630)
-        assert img.format == "PNG"
+    assert png_dimensions(OUTPUT / "images/og-image.png") == (1200, 630)
+    assert (OUTPUT / "images/og-image.png").read_bytes() == (ROOT / "images/og-image.png").read_bytes()
     for path in SHARED["downloads"].values():
         path = path.lstrip("/")
         assert (ROOT / path).read_bytes() == (OUTPUT / path).read_bytes()

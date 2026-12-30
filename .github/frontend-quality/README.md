@@ -1,7 +1,6 @@
 # Frontend quality gate
 
-Run from the root (Python 3.13 and Node 24 recommended): install requirements-build.txt,
-build the site, then run scripts/test_build.py. In this directory run npm ci,
+Run from the root (Python 3.13 and Node 24 recommended): build the site, then run scripts/test_build.py. In this directory run npm ci,
 npx playwright install chromium, and npm test. The loopback server starts automatically.
 On Windows use PORTFOLIO_PYTHON=python (or an explicit Python executable).
 
@@ -19,3 +18,5 @@ review the visible diff before updating the baseline (never update in ordinary C
 Normal CI uses updateSnapshots=none. Intentionally changed screenshots must be
 reviewed and explicitly regenerated with npm run baseline, then committed;
 explain the changes in the PR.
+
+Security scans run in the same PR workflow: Gitleaks on committed changes and npm audit on the test lockfile. The production Python build uses only the standard library. The Pillow dependency was removed after the 2026-12-30 audit identified [CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) in the newest stable release. There is no vulnerability suppression. To regenerate the social card when portrait or branding changes, run npm run og:image using the already pinned Chromium tooling, inspect the 1200×630 PNG, and commit the updated source asset. Production build copies and validates that image; it does not install a browser or raster library.

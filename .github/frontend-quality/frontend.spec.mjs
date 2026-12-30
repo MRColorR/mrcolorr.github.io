@@ -36,12 +36,26 @@ for (const [locale, route] of Object.entries(site.locales)) {
               expect(box.height).toBeGreaterThanOrEqual(44);
             }
             if (width <= 375) {
-              const sameRow = await page.evaluate(() => {
-                const a = document.querySelector("#language").getBoundingClientRect();
-                const b = document.querySelector("#theme").getBoundingClientRect();
-                return Math.abs(a.top - b.top) <= 1;
+              const geometry = await page.evaluate(() => {
+                const selectors = [".brand", ".mobile-nav summary", "#language", "#theme"];
+                return selectors
+                  .map(selector => document.querySelector(selector))
+                  .filter(el => el && el.getBoundingClientRect().width > 0)
+                  .map(el => {
+                    const {top, left, right, width, height} = el.getBoundingClientRect();
+                    return {top, left, right, width, height};
+                  });
               });
-              expect(sameRow, "Language and theme selectors must share a row").toBe(true);
+              expect(geometry).toHaveLength(journey === "home" ? 4 : 3);
+              for (let index = 0; index < geometry.length; index++) {
+                const control = geometry[index];
+                expect(control.width).toBeGreaterThanOrEqual(44);
+                expect(control.height).toBeGreaterThanOrEqual(44);
+                expect(Math.abs(control.top - geometry[0].top)).toBeLessThanOrEqual(1);
+                expect(control.left).toBeGreaterThanOrEqual(0);
+                expect(control.right).toBeLessThanOrEqual(width);
+                if (index) expect(control.left - geometry[index - 1].right).toBeGreaterThanOrEqual(0);
+              }
               if (journey === "home" && visualLocales.includes(locale)) {
                 await expect(page.getByRole("banner")).toHaveScreenshot(`header-${locale}-${theme}-${width}.png`, {
                   animations: "disabled", caret: "hide", maxDiffPixelRatio: 0.02,

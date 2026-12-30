@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "baseline": "playwright test --update-snapshots"
+    "baseline": "playwright test --update-snapshots",
+    "og:image": "node generate-og.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
